@@ -1,0 +1,36 @@
+body{
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    font-family: Arial, sans-serif;
+}
+
+.navbar{
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.dashboard-card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.progress{
+    height:25px;
+    border-radius:20px;
+}
+
+.progress-bar{
+    font-weight:bold;
+}
