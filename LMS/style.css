@@ -1,36 +1,108 @@
+/* Background */
+
 body{
-    background: linear-gradient(135deg,#667eea,#764ba2);
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2);
     min-height:100vh;
-    font-family: Arial, sans-serif;
 }
+
+/* Navbar */
 
 .navbar{
     box-shadow:0 4px 10px rgba(0,0,0,0.2);
 }
 
+/* Cards */
+
 .card{
     border:none;
     border-radius:15px;
-    transition:0.3s;
+    transition:0.4s;
 }
 
 .card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(0,0,0,0.3);
 }
+
+/* Buttons */
+
+.btn-primary{
+    border-radius:30px;
+}
+
+.btn-success{
+    border-radius:30px;
+}
+
+.btn-danger{
+    border-radius:30px;
+}
+
+/* Dashboard */
 
 .dashboard-card{
-    background:white;
-    border-radius:15px;
-    padding:25px;
-    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
 }
 
+/* Progress Bar */
+
 .progress{
+
     height:25px;
-    border-radius:20px;
+
+    border-radius:30px;
+
 }
 
 .progress-bar{
+
+    font-size:14px;
+
     font-weight:bold;
+
+}
+
+/* Course Card */
+
+.course-card{
+
+    margin-bottom:20px;
+
+}
+
+/* Headings */
+
+h2,h3,h4{
+
+    font-weight:bold;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .dashboard-card{
+
+        padding:20px;
+
+    }
+
+    .card{
+
+        margin-bottom:20px;
+
+    }
+
 }

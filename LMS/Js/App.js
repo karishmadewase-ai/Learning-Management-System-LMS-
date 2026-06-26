@@ -1,34 +1,43 @@
-console.log("app.js loaded");
+// ===============================
+// Learning Management System
+// Course Enrollment JavaScript
+// ===============================
 
-const buttons = document.querySelectorAll(".enrollBtn");
+document.addEventListener("DOMContentLoaded", function () {
 
-console.log(buttons.length);
+    console.log("app.js loaded successfully");
 
-buttons.forEach(button => {
+    // Get all enroll buttons
+    const buttons = document.querySelectorAll(".enrollBtn");
 
-    button.addEventListener("click", () => {
+    // Add click event to every button
+    buttons.forEach(function (button) {
 
-        console.log("Enroll clicked");
+        button.addEventListener("click", function () {
 
-        const course =
-        button.getAttribute("data-course");
+            // Get course name
+            const course = button.getAttribute("data-course");
 
-        let courses =
-        JSON.parse(
-        localStorage.getItem("courses")
-        ) || [];
+            // Get already enrolled courses
+            let courses = JSON.parse(localStorage.getItem("courses")) || [];
 
-        if(!courses.includes(course)){
+            // Check duplicate enrollment
+            if (courses.includes(course)) {
 
+                alert("You have already enrolled in " + course);
+                return;
+
+            }
+
+            // Add course
             courses.push(course);
 
-            localStorage.setItem(
-                "courses",
-                JSON.stringify(courses)
-            );
+            // Save back to localStorage
+            localStorage.setItem("courses", JSON.stringify(courses));
 
-            alert(course + " Enrolled Successfully");
-        }
+            alert(course + " enrolled successfully!");
+
+        });
 
     });
 

@@ -1,62 +1,93 @@
-const container =
-document.getElementById("courseContainer");
+// ===============================
+// Learning Management System
+// Dashboard JavaScript
+// ===============================
 
-const username =
-localStorage.getItem("studentName");
+document.addEventListener("DOMContentLoaded", function () {
 
-document.getElementById("welcome")
-.innerHTML =
-`Welcome, ${username} 👋`;
+    // Check login
+    const username = localStorage.getItem("studentName");
 
-const courses =
-JSON.parse(
-localStorage.getItem("courses")
-) || [];
+    if (!username) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+        return;
+    }
 
-document.getElementById("courseCount")
-.innerText = courses.length;
+    // Welcome Message
+    const welcome = document.getElementById("welcome");
+    if (welcome) {
+        welcome.innerHTML = `Welcome, ${username} 👋`;
+    }
 
-if(courses.length === 0){
+    // Get Courses
+    const courses = JSON.parse(localStorage.getItem("courses")) || [];
 
-    container.innerHTML =
-    "<h4 class='text-center'>No Courses Enrolled Yet</h4>";
+    // Total Courses
+    const courseCount = document.getElementById("courseCount");
+    if (courseCount) {
+        courseCount.innerText = courses.length;
+    }
 
-}else{
+    // Course Container
+    const container = document.getElementById("courseContainer");
 
-    courses.forEach(course => {
+    if (!container) return;
+
+    // No Courses
+    if (courses.length === 0) {
+
+        container.innerHTML = `
+            <div class="alert alert-warning text-center">
+                No Courses Enrolled Yet.
+            </div>
+        `;
+
+        return;
+    }
+
+    // Display Courses
+    courses.forEach(function(course){
 
         container.innerHTML += `
+            <div class="card shadow mb-3">
+                <div class="card-body">
 
-        <div class="card p-3 mb-3 shadow">
+                    <h4>${course}</h4>
 
-            <h4>${course}</h4>
+                    <p><strong>Status:</strong> Enrolled</p>
 
-            <p>Progress Tracking</p>
+                    <p>Progress</p>
 
-            <div class="progress">
+                    <div class="progress">
 
-                <div
-                class="progress-bar bg-success"
-                style="width:70%">
+                        <div
+                            class="progress-bar bg-success"
+                            role="progressbar"
+                            style="width:70%;"
+                            aria-valuenow="70"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
 
-                70%
+                            70%
+
+                        </div>
+
+                    </div>
 
                 </div>
-
             </div>
-
-        </div>
-
         `;
 
     });
 
-}
+});
 
-function logout(){
+// Logout Function
+function logout() {
 
-    localStorage.clear();
+    localStorage.removeItem("studentName");
 
-    window.location.href =
-    "login.html";
+    window.location.href = "login.html";
+
 }
